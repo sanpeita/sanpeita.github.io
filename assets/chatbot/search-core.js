@@ -72,6 +72,10 @@
         score += (normalizedQuery.lastIndexOf(term) / normalizedQuery.length) * 3;
       });
 
+      // A registered question/title that the query matches closely should beat a
+      // tie between several intents that only share a keyword (e.g. アバター).
+      if (score > 0 && closelyMatchesRegisteredQuestion(query, intent)) score += 2;
+
       if (score > 0) {
         ranked.push({ intent, score, priority: Number(intent.priority) || 0 });
       }

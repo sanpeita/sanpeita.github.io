@@ -145,6 +145,18 @@ test("knowledge contract and world fallbacks remain explicit", () => {
   assert.ok(worldCss.includes("body:not(.directory-first) .world-directory { right: auto;"));
 });
 
+test("virtual world guidance and exhibits copy match the current data", () => {
+  assert.equal(worldJs.includes("会場に入る"), false);
+  assert.ok(worldJs.includes("enterWorldButton.textContent"));
+  assert.equal(worldJs.includes("通信なしで遊べる"), false);
+  assert.ok(worldJs.includes("(item.tags || []).includes(\"AI Studio\")"));
+  assert.ok(worldJs.includes("(item.tags || []).includes(\"オフライン\")"));
+  assert.ok(worldJs.includes('"works-awards"'));
+  assert.ok(worldJs.includes("https://github.com/sanpeita/unotchi-blender-addons"));
+  assert.ok(worldJs.includes("https://hermes-agent.nousresearch.com/marketplace/calendar-agenda"));
+  assert.ok(worldJs.includes("../../#awards"));
+});
+
 test("top navigation and hero expose the virtual world without replacing existing CTAs", () => {
   assert.match(index, /<nav aria-label="メインナビゲーション">\s*<a href="lab\/virtual-world\/">展示室<\/a>/);
   assert.match(

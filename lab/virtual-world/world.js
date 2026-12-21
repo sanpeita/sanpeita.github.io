@@ -142,11 +142,22 @@ const exhibits = {
   "works-projects": {
     type: "03 / WORKS ROOM",
     title: "公開作品から、次の試作へ",
-    description: "動画として見せること、実機で試すこと、次の人が触れられる形にすること。Blenderできそうシリーズ、toioTacticalField、ゲームと空間の公開制作を中心に、今も小さく続けています。",
+    description: "動画として見せること、実機で試すこと、次の人が触れられる形にすること。Blenderできそうシリーズ、toioTacticalField、ゲームと空間の公開制作に加えて、Blenderアドオン（オープンソース）とcalendar-agenda（Hermes Agent プラグイン）を公開しています。",
     links: [
       { label: "Blenderできそうシリーズ ↗", href: "https://www.youtube.com/@TheSANPEITA/shorts" },
       { label: "unityroomの作品 ↗", href: "https://unityroom.com/users/bapfjey9s3kr14itud7h" },
-      { label: "ProtoPedia ↗", href: "https://protopedia.net/prototyper/sanpeita" }
+      { label: "ProtoPedia ↗", href: "https://protopedia.net/prototyper/sanpeita" },
+      { label: "Blenderアドオン（GitHub）↗", href: "https://github.com/sanpeita/unotchi-blender-addons" },
+      { label: "calendar-agenda（Marketplace）↗", href: "https://hermes-agent.nousresearch.com/marketplace/calendar-agenda" }
+    ]
+  },
+  "works-awards": {
+    type: "03 / WORKS ROOM · AWARDS & SELECTION",
+    title: "外で、評価された制作",
+    description: "公開した作品が、コンテストやハッカソンで拾われた記録です。Tripo「Halloween 3D Printing Challenge」で3位に入賞したHalloween Yenran Standと、Nebius × NVIDIA Global AI Hackathon「Best Apps and Agents Track」へ提出したblender-dekisouを紹介します。",
+    links: [
+      { label: "Devpostで見る ↗", href: "https://devpost.com/software/blender-dekisou-one-line-in-a-blender-short-out" },
+      { label: "文字ポートフォリオの受賞欄へ", href: "../../#awards" }
     ]
   },
   "works-latest": {
@@ -194,6 +205,7 @@ const exhibits = {
     title: "外部サービス上の公開実績",
     description: "あちこちに積み上がった作品と記録の棚です。ProtoPedia、3D Data Japan、cluster、Fortniteクリエイター島などからも遊べます。",
     links: [
+      { label: "Hermes Marketplace ↗", href: "https://hermes-agent.nousresearch.com/marketplace/calendar-agenda" },
       { label: "ProtoPedia ↗", href: "https://protopedia.net/prototyper/sanpeita" },
       { label: "3D Data Japan ↗", href: "https://3d-data.skhonpo.com/collections/unotchi_sanpeita" },
       { label: "cluster ↗", href: "https://cluster.mu/u/sanpeita" },
@@ -454,10 +466,11 @@ function buildPhase1() {
   exhibitObjects.push({ id: "works-movies", position: addWallPanel({ x: -7.6, z: -53.6, facing: 0, label: "代表作4本", category: "SELECTED WORKS", summary: "教育・ゲーム・デバイス・思想", imageUrl: "https://i.ytimg.com/vi/YogaOVAiXTU/hqdefault.jpg" }).position });
   exhibitObjects.push({ id: "works-latest", position: addWallPanel({ x: -4.6, z: -53.6, facing: 0, label: "最近作4本", category: "RECENT BUILDS", summary: "2026年7月〜8月の制作", imageUrl: "https://i.ytimg.com/vi/VJ69-nhBhOU/hqdefault.jpg" }).position });
   exhibitObjects.push({ id: "works-projects", position: addWallPanel({ x: 4.8, z: -53.6, facing: 0, label: "主要プロジェクト", category: "PROJECTS", summary: "公開作品から次の試作へ", imageUrl: "https://i.ytimg.com/vi/oXVi8Rup6is/hqdefault.jpg" }).position });
+  exhibitObjects.push({ id: "works-awards", position: addWallPanel({ x: 1.0, z: -53.6, facing: 0, label: "AWARDS & SELECTION", category: "AWARDS", summary: "外で、評価された制作" }).position });
 
   buildCorridor(-55, -61, "04 GAMES & EXPERIMENTS");
   buildRoom({ z1: -61, z2: -77, title: "04 GAMES & EXPERIMENTS", accent: 0xffd166 });
-  exhibitObjects.push({ id: "games-casual", position: addWallPanel({ x: -4.6, z: -75.6, facing: 0, label: "カジュアルゲーム", category: "GAMES", summary: "通信なしで遊べる公開制作", imageUrl: "../../images/HfPreddoor.png" }).position });
+  exhibitObjects.push({ id: "games-casual", position: addWallPanel({ x: -4.6, z: -75.6, facing: 0, label: "カジュアルゲーム", category: "GAMES", summary: "ブラウザで遊べる公開ゲーム", imageUrl: "../../images/HfPreddoor.png" }).position });
   exhibitObjects.push({ id: "games-experiments", position: addWallPanel({ x: 4.6, z: -75.6, facing: 0, label: "実験的プロジェクト", category: "EXPERIMENTS", summary: "ゲームと空間の公開制作", imageUrl: "https://i.ytimg.com/vi/LZgxWzS0UVY/hqdefault.jpg" }).position });
 
   buildCorridor(-77, -83, "05 EXIT · OMIYAGE");
@@ -525,10 +538,12 @@ function hydrateManagedExhibits(items) {
     links: catalogLinks
   };
   const games = items.filter((item) => item.gallery3d.room === "games");
+  const aiStudioCount = items.filter((item) => (item.tags || []).includes("AI Studio")).length;
+  const offlineCount = items.filter((item) => (item.tags || []).includes("オフライン")).length;
   exhibits["games-casual"] = {
     type: "04 / GAMES & EXPERIMENTS",
-    title: `通信なしで遊べる、カジュアルゲーム${games.length}本`,
-    description: "AI Studioで制作した、非データ通信に特化したカジュアルゲームです。各作品の基本情報とリンクはexhibits JSONから読み込んでいます。",
+    title: `ブラウザで遊べる公開ゲーム${games.length}本`,
+    description: `exhibits ${items.length}件のうち、AI Studioで制作した作品が${aiStudioCount}件、オフライン対応の作品が${offlineCount}件です。各作品の基本情報とリンクはexhibits JSONから読み込んでいます。`,
     links: games.map((item) => ({ label: `${item.title} ↗`, href: item.url }))
   };
 }
@@ -798,7 +813,7 @@ function updatePointerLockState() {
     welcomeCard.classList.add("is-minimized");
     setStatus("会場を歩いています。展示に近づいたら E キー、または表示されたボタンで開けます。");
   } else if (panel.hidden) {
-    setStatus("マウス視点を停止しました。会場に戻るには、画面をクリックするか「会場に入る」を押してください。");
+    setStatus(`マウス視点を停止しました。会場に戻るには、画面をクリックするか「${enterWorldButton.textContent}」を押してください。`);
   }
 }
 

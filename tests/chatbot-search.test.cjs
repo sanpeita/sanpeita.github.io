@@ -26,7 +26,8 @@ const acceptedQuestions = new Map([
   ["V文化論ってなに？", "v-culture"],
   ["ワンダーメイクフェス5の動画は？", "events-awards"],
   ["3Dプリントはできますか？", "digital-fabrication"],
-  ["連絡先を教えて", "contact-socials"]
+  ["連絡先を教えて", "contact-socials"],
+  ["アバターについてどう考えていますか？", "v-culture"]
 ]);
 
 test("knowledge contains 15 unique intents", () => {
@@ -52,6 +53,32 @@ test("every suggestion resolves to a registered intent", () => {
     for (const suggestion of intent.suggestions || []) {
       assert.ok(engine.search(suggestion), `${intent.id}: ${suggestion}`);
     }
+  }
+});
+
+test("recent proof keywords resolve to the intended intent", () => {
+  const cases = new Map([
+    ["calendar-agenda", "representative-works"],
+    ["Hermes", "representative-works"],
+    ["MagicaVoxel", "representative-works"],
+    ["オルディア", "representative-works"],
+    ["アドオン", "blender-3dcg"],
+    ["Tripo", "events-awards"],
+    ["Halloween", "events-awards"],
+    ["Nebius", "events-awards"],
+    ["NVIDIA", "events-awards"],
+    ["ハッカソン", "events-awards"]
+  ]);
+  for (const [query, expectedIntent] of cases) {
+    assert.equal(engine.search(query)?.intent.id, expectedIntent, query);
+  }
+});
+
+test("contact-socials exposes TikTok, GitHub, and Qiita links", () => {
+  const contact = knowledge.intents.find((intent) => intent.id === "contact-socials");
+  const urls = (contact.links || []).map((link) => link.url);
+  for (const url of ["https://www.tiktok.com/@unotchi", "https://github.com/sanpeita", "https://qiita.com/sanpeita"]) {
+    assert.ok(urls.includes(url), url);
   }
 });
 
