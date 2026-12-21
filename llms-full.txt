@@ -234,7 +234,10 @@
 - 教育現場での反応を次の教材改善へつなげている
 - VRoid、Blender、Unity、VTuber活動をつなげてきた
 - 過去にはShadeを使った3DCG制作も行っている
+- Blenderのアドオン（オープンソース）を開発・公開している
+- 制作と教育の現場で使う道具として、メッシュの診断と修復、安全に減らすリメッシュ、VRM規格のボーンに沿って立方体を割り当てるブロックマネキン（トルソー）などを公開している
 - 参考: [Blenderできそうを見る](https://www.youtube.com/@TheSANPEITA/shorts)
+- 参考: [BlenderアドオンのGitHubを見る](https://github.com/sanpeita/unotchi-blender-addons)
 
 ### Roblox・Minecraftについて
 

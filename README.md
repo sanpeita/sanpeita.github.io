@@ -32,7 +32,7 @@
 - `assets/exhibits/` — 正本の共通ローダー、Webカード描画、共通サムネイル
 - `scripts/add-exhibit.ps1` — URLから作品JSONとmanifestを更新するAI非依存CLI
 - `.codex/skills/exhibit-add/` — CLIを呼び出すCodex Skill
-- `lab/virtual-world/` — Three.jsで作る、独立した歩ける展示室のPhase 0実験
+- `lab/virtual-world/` — Three.jsで作る、独立した歩ける展示室（PHASE 0〜3公開済み。5室・90秒ガイド・展示一覧・文字ポートフォリオへの出口）
 - `agent/profile.json` — 検索・回答エージェント向けの、人物・活動・代表作の構造化正本
 - `scripts/generate-agent-files.mjs` — `agent/profile.json` と `exhibits/` からエージェント向け入口を生成するCLI
 - `robots.txt` — クロール方針（手書きの静的ファイル）と `sitemap.xml`（生成物）
@@ -111,9 +111,9 @@ Codexでは `$exhibit-add` を使うか、「このPagesをポートフォリオ
 
 `https://unotchi.com/lab/virtual-world/` は体験型の第二導線です。審査フォームには文字ポートフォリオのアンカーを優先し、3D展示室は補足として使います。通常ブラウザで公開中であることと、YouTube Playables対応・Certification準備が完了していることは別の状態として扱います。
 
-## 実験ページ
+## バーチャル展示室（PHASE 0–3）
 
-`/lab/virtual-world/` は、トップページから控えめに案内する独立ページです。WASD移動、マウス視点、展示物への接近と説明パネル、公開作品・GitHubへのリンクまでを最小範囲とし、トップページの導線や既存のうのっちナビを置き換えません。
+`/lab/virtual-world/` は、トップページから案内する独立ページです。5室の展示をWASDで巡るほか、90秒ガイドや展示一覧からも作品を開けます。JavaScriptが使えない場合も展示一覧の実リンクで移動でき、文字ポートフォリオは既定入口のままです。
 
 ## トップ画像
 

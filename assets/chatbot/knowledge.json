@@ -3,7 +3,7 @@
   "bot": {
     "name": "うのっちナビ",
     "description": "うのっちの活動・作品・技術・教育について案内するポートフォリオチャットボットです。",
-    "avatar": "/images/davi.jpeg",
+    "avatar": "images/davi.jpeg",
     "disclaimer": "登録された公開情報をもとに回答します。うのっち本人のリアルタイム発言ではありません。"
   },
   "welcome": {
@@ -497,7 +497,9 @@
         "ひとつの操作に絞り、初見の恐怖を減らす構成を採用している",
         "教育現場での反応を次の教材改善へつなげている",
         "VRoid、Blender、Unity、VTuber活動をつなげてきた",
-        "過去にはShadeを使った3DCG制作も行っている"
+        "過去にはShadeを使った3DCG制作も行っている",
+        "Blenderのアドオン（オープンソース）を開発・公開している",
+        "制作と教育の現場で使う道具として、メッシュの診断と修復、安全に減らすリメッシュ、VRM規格のボーンに沿って立方体を割り当てるブロックマネキン（トルソー）などを公開している"
       ],
       "answers": [
         {
@@ -517,6 +519,11 @@
         {
           "label": "Blenderできそうを見る",
           "url": "https://www.youtube.com/@TheSANPEITA/shorts",
+          "type": "external"
+        },
+        {
+          "label": "BlenderアドオンのGitHubを見る",
+          "url": "https://github.com/sanpeita/unotchi-blender-addons",
           "type": "external"
         }
       ],
