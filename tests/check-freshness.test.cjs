@@ -63,11 +63,46 @@ test("evaluateFreshness は鮮度異常・年跨ぎ・生成物ズレを検出�
   assert.ok(codes.has("exhibit-missing-updatedAt"));
   assert.ok(codes.has("exhibits-all-stale"));
   assert.ok(codes.has("copyright-year-upcoming"));
-  assert.ok(codes.has("hardcoded-period-stale"));
   assert.ok(codes.has("version-date-pin-stale"));
-  assert.ok(codes.has("latest-label-stale"));
   assert.ok(codes.has("status-copy-review"));
+  // 見送り確定の2件（固定期間表記・「最新作」ラベル）は抑制される
+  assert.ok(!codes.has("hardcoded-period-stale"));
+  assert.ok(!codes.has("latest-label-stale"));
+  assert.equal(result.summary.suppressed, 2);
   assert.equal(result.summary.counts.error, 1);
+});
+
+test("isSuppressed は見送り確定の指摘だけを抑制する", async () => {
+  const { isSuppressed, SUPPRESSED_FINDINGS } = await mod();
+  assert.ok(SUPPRESSED_FINDINGS.length >= 2);
+  assert.equal(
+    isSuppressed({
+      code: "hardcoded-period-stale",
+      message: "固定の期間表記「2026年7月〜8月」の終了月から約 4 か月経過しています"
+    }),
+    true
+  );
+  assert.equal(
+    isSuppressed({
+      code: "latest-label-stale",
+      message: "「最新作」ラベルが付いていますが、対応する recentWorks 最新日 (2026-08-04) から 143 日経過しています"
+    }),
+    true
+  );
+  assert.equal(
+    isSuppressed({
+      code: "hardcoded-period-stale",
+      message: "固定の期間表記「2027年1月〜2月」の終了月から約 4 か月経過しています"
+    }),
+    false
+  );
+  assert.equal(
+    isSuppressed({
+      code: "version-date-pin-stale",
+      message: "バージョン・更新日表記「v0.1.1 / 2026年11月11日更新」から 44 日経過しています"
+    }),
+    false
+  );
 });
 
 test("evaluateFreshness は最新の状態なら warn / error 0 件になる", async () => {
