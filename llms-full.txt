@@ -2,7 +2,7 @@
 
 > 教育 × 制作 × VTuber。難しい技術の「最初の一歩」をつくる、うのっちの公式ポートフォリオです。
 
-最終更新: 2026-12-21 / 言語: 日本語 / 正本URL: https://unotchi.com/
+最終更新: 2026-12-25 / 言語: 日本語 / 正本URL: https://unotchi.com/
 
 ---
 
@@ -108,7 +108,7 @@
 
 - 区分: HERMES PLUGIN / MARKETPLACE LISTED
 - URL: https://hermes-agent.nousresearch.com/marketplace/calendar-agenda
-- 説明: エージェントから今日のGoogleカレンダーの予定を読み、予定の結果（完了・中断・中止・見送り）と枠の保持をイベント自身に記録するHermes Agentプラグイン。作者名 sanpeita、MITライセンスで、公式マーケットプレイスに掲載（v1.3.1 / 2026年11月18日更新）。
+- 説明: エージェントから今日のGoogleカレンダーの予定を読み、予定の結果（完了・中断・中止・見送り）と枠の保持をイベント自身に記録するHermes Agentプラグイン。作者名 sanpeita、MITライセンスで、公式マーケットプレイスに掲載（v0.1.1 / 2026年11月11日更新）。
 
 ## 公開ゲーム（ブラウザで遊べる）
 

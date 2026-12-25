@@ -1,0 +1,146 @@
+name: Content Freshness Monitor
+
+on:
+  schedule:
+    # 毎週月曜 09:00 JST（00:00 UTC）
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: freshness-monitor
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # 各コンテンツの最終コミット日を正確に比較するため全履歴を取得
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run freshness check
+        id: freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node scripts/check-freshness.mjs --online --json > "$RUNNER_TEMP/freshness.json"
+          status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+          node -e '
+            const fs = require("node:fs");
+            const { summary, findings } = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/freshness.json", "utf8"));
+            const lines = [
+              "## コンテンツ鮮度チェック結果",
+              `基準日: ${summary.today} / profile.updated: ${summary.profileUpdated ?? "なし"} / 最新recentWork: ${summary.newestRecentDate ?? "なし"}`,
+              `合計: error=${summary.counts.error}, warn=${summary.counts.warn}, info=${summary.counts.info}`,
+              ""
+            ];
+            for (const f of findings) lines.push(`- ${f.severity.toUpperCase()} ${f.message}${f.location ? ` [${f.location}]` : ""}`);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+          exit 0
+
+      - name: Ensure tracking label exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create freshness-monitor \
+            --repo "${{ github.repository }}" \
+            --force \
+            --color f59e0b \
+            --description "Automated weekly content freshness report"
+
+      - name: Sync tracking issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const reportPath = path.join(process.env.RUNNER_TEMP, "freshness.json");
+            const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+            const { summary, findings } = report;
+            const { error, warn, info } = summary.counts;
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const labelName = "freshness-monitor";
+            const issueTitle = "コンテンツ鮮度チェック（自動監視）";
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+
+            const openIssues = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: "open",
+              labels: labelName,
+              per_page: 20
+            });
+            const existing = openIssues.data.find((item) => item.title === issueTitle && !item.pull_request);
+
+            const hasActionable = error > 0 || warn > 0;
+            if (!hasActionable) {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body: `基準日 ${summary.today} の自動チェックで error / warn は 0 件になりました。このIssueをクローズします。\n\n実行ログ: ${runUrl}`
+                });
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  state: "closed"
+                });
+              }
+              return;
+            }
+
+            const fmt = (severity, heading) => {
+              const items = findings.filter((f) => f.severity === severity);
+              if (items.length === 0) return "";
+              const lines = items.map((f) => `- ${f.message}${f.location ? ` (\`${f.location}\`)` : ""}`);
+              return `### ${heading} (${items.length})\n\n${lines.join("\n")}\n`;
+            };
+
+            const body = [
+              `基準日: **${summary.today}**（JST） / \`agent/profile.json\` updated: \`${summary.profileUpdated ?? "なし"}\` / 最新 recentWork: \`${summary.newestRecentDate ?? "なし"}\``,
+              "",
+              `集計: **error=${error}** / **warn=${warn}** / info=${info}`,
+              "",
+              fmt("error", "ERROR（要修正）"),
+              fmt("warn", "WARN（確認・更新検討）"),
+              fmt("info", "INFO（参考メモ）"),
+              "---",
+              "更新後は `node scripts/generate-agent-files.mjs` → `node --test tests/*.test.cjs` → `node scripts/check-freshness.mjs --online` の順で確認してください。",
+              "",
+              `実行ログ: ${runUrl}`
+            ].filter(Boolean).join("\n");
+
+            if (existing) {
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner,
+                repo,
+                title: issueTitle,
+                body,
+                labels: [labelName]
+              });
+            }

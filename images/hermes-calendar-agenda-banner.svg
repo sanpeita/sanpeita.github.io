@@ -37,7 +37,7 @@
     <text x="68" y="298" fill="#ffffff" font-size="70" font-weight="800" letter-spacing="-1">calendar-agenda</text>
     <text x="72" y="348" fill="#ffffff" fill-opacity="0.92" font-size="25" font-weight="500">plan → result, recorded in the event</text>
     <g fill="#ffffff" fill-opacity="0.62" font-size="20" font-weight="600" letter-spacing="1">
-      <text x="72" y="462">v1.3.1</text>
+      <text x="72" y="462">v0.1.1</text>
       <text x="164" y="462">·</text>
       <text x="188" y="462">MIT License</text>
       <text x="330" y="462">·</text>
