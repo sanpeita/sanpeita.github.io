@@ -255,3 +255,13 @@ test("公開URLの正本ホストは unotchi.com（旧ホストの絶対URLを�
   assert.ok(robots.includes("Sitemap: https://unotchi.com/sitemap.xml"));
   for (const game of llmsJson.games) assert.ok(game.url.startsWith("https://unotchi.com/"), game.id);
 });
+
+test("最終更新日は index.html のフッターと JSON-LD が agent/profile.json の updated と一致する", () => {
+  const footer = index.match(/最終更新: <time datetime="(\d{4}-\d{2}-\d{2})">(\d{4}-\d{2}-\d{2})<\/time>/);
+  assert.ok(footer, "index.html のフッターに最終更新日が必要です");
+  assert.equal(footer[1], profile.updated);
+  assert.equal(footer[2], profile.updated);
+  const website = jsonLdGraph().find((node) => node["@type"] === "WebSite");
+  assert.ok(website, "JSON-LD に WebSite が必要です");
+  assert.equal(website.dateModified, profile.updated);
+});

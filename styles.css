@@ -1215,3 +1215,34 @@ footer p { margin: 0; color: var(--muted); font-size: 10px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* アーカイブ（折りたたみ）と最終更新日 */
+.archive-details > summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  list-style: none;
+}
+.archive-details > summary::-webkit-details-marker { display: none; }
+.archive-details > summary::before {
+  content: "▸";
+  color: var(--color-game-accent);
+  font-weight: 800;
+}
+.archive-details[open] > summary::before { content: "▾"; }
+.archive-details > summary strong {
+  color: var(--color-game-ink);
+  font-family: var(--font-game-display);
+  font-size: var(--text-game-heading);
+  line-height: 1.45;
+}
+.archive-details > summary .archive-hint {
+  color: var(--color-game-muted);
+  font-family: var(--font-game-body);
+  font-size: var(--text-game-body);
+}
+.archive-details[open] > summary { margin-bottom: var(--space-game-lg); }
+.footer-updated { margin-top: 6px; font-size: 0.85em; opacity: 0.8; }

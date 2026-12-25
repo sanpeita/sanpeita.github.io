@@ -70,27 +70,47 @@
   ],
   "recentWorks": [
     {
-      "title": "MagicaVoxel作品をマイクラに召喚！自作Importer Mod",
-      "url": "https://www.youtube.com/watch?v=VJ69-nhBhOU",
-      "publishedAt": "2026-08-04"
+      "title": "ゆらゆらアクスタ風スタンドでファングッズを自作しよう",
+      "url": "https://note.com/sanpeita/n/n2f77ea4eeb5a",
+      "publishedAt": "2026-12-23"
     },
     {
-      "title": "Unity版オルディア開発PhaseT2進捗",
-      "url": "https://www.youtube.com/watch?v=oXVi8Rup6is",
-      "publishedAt": "2026-07-29"
+      "title": "パッと変形Benchyロボ",
+      "url": "https://note.com/sanpeita/n/n4e7fcc3d93cb",
+      "publishedAt": "2026-12-22"
     },
     {
-      "title": "AIエージェントへインシデントを委任するUnityゲーム",
-      "url": "https://www.youtube.com/watch?v=LZgxWzS0UVY",
-      "publishedAt": "2026-07-22"
+      "title": "パパっと演出!! 自分だけのネームプレート",
+      "url": "https://note.com/sanpeita/n/nde54cb3660ed",
+      "publishedAt": "2026-12-22"
     },
     {
-      "title": "Blenderって無理そう？透明っぽい素材の入口",
-      "url": "https://www.youtube.com/watch?v=A-OFtZaHR0o",
-      "publishedAt": "2026-07-16"
+      "title": "toio疑似6点トラッキングの開発話",
+      "url": "https://qiita.com/sanpeita/items/31a3fc4533b7ccb63977",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "title": "Polipopで作ろうランナー付きミニカーキット",
+      "url": "https://note.com/sanpeita/n/n0461b82c77b3",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "title": "Polipopで生成したファンアイテムのピックを同時に三種類印刷",
+      "url": "https://note.com/sanpeita/n/n6d595fbb32df",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "title": "机の上の2点が、戦場になる — toio Tactical Field という実験",
+      "url": "https://qiita.com/sanpeita/items/e6a25ff050d43dc58687",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "title": "ロボットプログラミングにおいてtoioが優秀だと個人的に思っている点（価格編）",
+      "url": "https://qiita.com/sanpeita/items/5aa26aeee1e6601c4a90",
+      "publishedAt": "2026-12-12"
     }
   ],
-  "projects": [
+    "projects": [
     {
       "title": "Blenderできそうシリーズ",
       "type": "3D EDUCATION",

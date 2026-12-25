@@ -24,10 +24,14 @@ const knowledge = JSON.parse(knowledgeText);
 
 const originCopy = "2020年、YouTubeの「うのっち」チャンネルを起点にVTuber活動を開始";
 const recentUrls = [
-  "https://www.youtube.com/watch?v=VJ69-nhBhOU",
-  "https://www.youtube.com/watch?v=oXVi8Rup6is",
-  "https://www.youtube.com/watch?v=LZgxWzS0UVY",
-  "https://www.youtube.com/watch?v=A-OFtZaHR0o"
+  "https://note.com/sanpeita/n/n2f77ea4eeb5a",
+  "https://note.com/sanpeita/n/n4e7fcc3d93cb",
+  "https://note.com/sanpeita/n/nde54cb3660ed",
+  "https://qiita.com/sanpeita/items/31a3fc4533b7ccb63977",
+  "https://note.com/sanpeita/n/n0461b82c77b3",
+  "https://note.com/sanpeita/n/n6d595fbb32df",
+  "https://qiita.com/sanpeita/items/e6a25ff050d43dc58687",
+  "https://qiita.com/sanpeita/items/5aa26aeee1e6601c4a90"
 ];
 const casualGameUrls = [
   "https://unotchi.com/gomoku/",
@@ -50,7 +54,7 @@ test("2020 YouTube origin copy is aligned across index, knowledge, and world", (
   }
 });
 
-test("the four recent video URLs are aligned across index, knowledge, and world", () => {
+test("the eight December 2026 URLs are aligned across index, knowledge, and world", () => {
   for (const url of recentUrls) {
     assert.ok(index.includes(url), `index: ${url}`);
     assert.ok(knowledgeText.includes(url), `knowledge: ${url}`);

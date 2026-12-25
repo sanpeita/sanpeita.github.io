@@ -21,10 +21,14 @@
 
 ## 最近の制作（2026年7月〜8月）
 
-- [MagicaVoxel作品をマイクラに召喚！自作Importer Mod](https://www.youtube.com/watch?v=VJ69-nhBhOU): 公開日 2026-08-04
-- [Unity版オルディア開発PhaseT2進捗](https://www.youtube.com/watch?v=oXVi8Rup6is): 公開日 2026-07-29
-- [AIエージェントへインシデントを委任するUnityゲーム](https://www.youtube.com/watch?v=LZgxWzS0UVY): 公開日 2026-07-22
-- [Blenderって無理そう？透明っぽい素材の入口](https://www.youtube.com/watch?v=A-OFtZaHR0o): 公開日 2026-07-16
+- [ゆらゆらアクスタ風スタンドでファングッズを自作しよう](https://note.com/sanpeita/n/n2f77ea4eeb5a): 公開日 2026-12-23
+- [パッと変形Benchyロボ](https://note.com/sanpeita/n/n4e7fcc3d93cb): 公開日 2026-12-22
+- [パパっと演出!! 自分だけのネームプレート](https://note.com/sanpeita/n/nde54cb3660ed): 公開日 2026-12-22
+- [toio疑似6点トラッキングの開発話](https://qiita.com/sanpeita/items/31a3fc4533b7ccb63977): 公開日 2026-12-22
+- [Polipopで作ろうランナー付きミニカーキット](https://note.com/sanpeita/n/n0461b82c77b3): 公開日 2026-12-19
+- [Polipopで生成したファンアイテムのピックを同時に三種類印刷](https://note.com/sanpeita/n/n6d595fbb32df): 公開日 2026-12-17
+- [机の上の2点が、戦場になる — toio Tactical Field という実験](https://qiita.com/sanpeita/items/e6a25ff050d43dc58687): 公開日 2026-12-15
+- [ロボットプログラミングにおいてtoioが優秀だと個人的に思っている点（価格編）](https://qiita.com/sanpeita/items/5aa26aeee1e6601c4a90): 公開日 2026-12-12
 
 ## 受賞・外部評価
 
