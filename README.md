@@ -92,9 +92,18 @@ node scripts/check-freshness.mjs --json     # 機械可読なJSON出力
    git diff --check
    node scripts/check-freshness.mjs --online
    ```
-4. 週次監視（`.github/workflows/freshness-check.yml`）は毎週月曜 09:00 JST（00:00 UTC）と手動実行（`workflow_dispatch`）で `check-freshness.mjs --online` を実行し、`error` または `warn` がある間はラベル `freshness-monitor` の単一Issue「コンテンツ鮮度チェック（自動監視）」を作成・更新します。0件になると自動でクローズします。
+4. 週次監視（`.github/workflows/freshness-check.yml`）は毎週月曜 09:00 JST（00:00 UTC）と手動実行（`workflow_dispatch`）で `check-freshness.mjs --online` を実行し、`error` または `warn` がある間はラベル `freshness-monitor` の単一Issue「コンテンツ鮮度チェック（自動監視）」を作成・更新します。0件になると自動でクローズし、再び `error` / `warn` が出ると同じ Issue を再オープンします。
 
 外部サービスの版数や投稿（note / YouTube など）は自動では書き換えないため、Issue や CLI の出力をもとに本人確認のうえで正本を更新してください。
+
+### 見送り確定の抑制リスト
+
+`scripts/check-freshness.mjs` の `SUPPRESSED_FINDINGS` に、見送りが確定した指摘（`code` とメッセージの部分一致）を登録すると、報告と Issue から除外されます。現在は次の2件を抑制しています。
+
+- `hardcoded-period-stale`（「2026年7月〜8月」などの固定期間表記）
+- `latest-label-stale`（「最新作」ラベル）
+
+見送りを解除するときは、この配列から該当行を削除します。
 
 ## 作品情報の正本
 

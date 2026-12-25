@@ -34,6 +34,31 @@ const TIME_SENSITIVE_FILES = [
   "scripts/generate-agent-files.mjs"
 ];
 
+/**
+ * 見送りが確定した指摘の抑制リスト。
+ * code が一致し、message に match を含む指摘を報告から除外する。
+ * 見送りを解除するときは、この配列から該当行を削除する。
+ */
+export const SUPPRESSED_FINDINGS = [
+  {
+    code: "hardcoded-period-stale",
+    match: "2026年7月",
+    reason: "固定期間表記の整理は 2026-12-25 時点で見送り確定（うのっち判断）"
+  },
+  {
+    code: "latest-label-stale",
+    match: "「最新作」ラベル",
+    reason: "「最新作」ラベルの整理は 2026-12-25 時点で見送り確定（うのっち判断）"
+  }
+];
+
+/** 抑制リストに該当する指摘かを返す。 */
+export function isSuppressed(finding) {
+  return SUPPRESSED_FINDINGS.some(
+    (rule) => rule.code === finding.code && (finding.message || "").includes(rule.match)
+  );
+}
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** 実行日のJST日付（YYYY-MM-DD）を返す。 */
@@ -376,18 +401,22 @@ export function evaluateFreshness({
     }
   }
 
+  const suppressedFindings = findings.filter((finding) => isSuppressed(finding));
+  const activeFindings = findings.filter((finding) => !isSuppressed(finding));
+
   const summary = {
     today,
     profileUpdated: profile?.updated ?? null,
     newestRecentDate: newestRecent?.work.publishedAt ?? null,
+    suppressed: suppressedFindings.length,
     counts: {
-      error: findings.filter((f) => f.severity === "error").length,
-      warn: findings.filter((f) => f.severity === "warn").length,
-      info: findings.filter((f) => f.severity === "info").length
+      error: activeFindings.filter((f) => f.severity === "error").length,
+      warn: activeFindings.filter((f) => f.severity === "warn").length,
+      info: activeFindings.filter((f) => f.severity === "info").length
     }
   };
 
-  return { summary, findings };
+  return { summary, findings: activeFindings, suppressed: suppressedFindings };
 }
 
 function ghJson(args) {
@@ -492,6 +521,9 @@ export function formatReport({ summary, findings }) {
     `鮮度チェック結果（基準日: ${summary.today} / profile.updated: ${summary.profileUpdated ?? "なし"} / 最新recentWork: ${summary.newestRecentDate ?? "なし"}）`,
     `合計: error=${summary.counts.error}, warn=${summary.counts.warn}, info=${summary.counts.info}`
   ];
+  if (summary.suppressed > 0) {
+    lines.push(`抑制（見送り確定）: ${summary.suppressed}件`);
+  }
 
   const rank = { error: 0, warn: 1, info: 2 };
   const sorted = [...findings].sort((a, b) => rank[a.severity] - rank[b.severity]);
