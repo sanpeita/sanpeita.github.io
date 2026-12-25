@@ -35,6 +35,8 @@
 - `lab/virtual-world/` — Three.jsで作る、独立した歩ける展示室（PHASE 0〜3公開済み。5室・90秒ガイド・展示一覧・文字ポートフォリオへの出口）
 - `agent/profile.json` — 検索・回答エージェント向けの、人物・活動・代表作の構造化正本
 - `scripts/generate-agent-files.mjs` — `agent/profile.json` と `exhibits/` からエージェント向け入口を生成するCLI
+- `scripts/check-freshness.mjs` — 更新日のズレ・古い期間表記・外部リポジトリとの版数不一致を検査する読み取り専用CLI
+- `.github/workflows/freshness-check.yml` — 毎週月曜 09:00 JST に鮮度チェックを実行し、差分を Issue へ通知する監視ワークフロー
 - `robots.txt` — クロール方針（手書きの静的ファイル）と `sitemap.xml`（生成物）
 - `llms.txt` / `llms-full.txt` / `llms.json` — エージェント向けの要約・全文・構造化データ（生成物）
 
@@ -68,6 +70,31 @@ node --test tests/*.test.cjs
 `tests/agent-files.test.cjs` が、生成物と正本の一致、JSON-LDと `agent/profile.json` の一致、公開作品の並び順、`robots.txt`・`sitemap.xml` の内容、禁止の本人性表現の不在を検証します。作品を追加したときも同じ手順です。
 
 記載できるのは公開情報と本人確認済みの記録だけです。賞歴・数値・関係性を推測で補わず、再生数やフォロワー数は固定表示しません。
+
+## コンテンツ鮮度チェック（更新時の確認・週次監視）
+
+ポートフォリオの更新日・最近作・固定期間表記・コピーライト年・公開リポジトリとのズレを確認するため、読み取り専用の検査CLIと週次監視ワークフローを用意しています。
+
+```powershell
+node scripts/check-freshness.mjs            # オフライン検査（更新作業の前後に実行）
+node scripts/check-freshness.mjs --online   # gh CLI経由でGitHub公開リポジトリの更新・版数も確認
+node scripts/check-freshness.mjs --strict   # warn以上があれば終了コード1
+node scripts/check-freshness.mjs --json     # 機械可読なJSON出力
+```
+
+### 更新タイミングごとの手順
+
+1. 正本（`agent/profile.json` / `exhibits/*.json` / `assets/chatbot/knowledge.json` / `index.html`）を更新したら、`agent/profile.json` の `updated` を当日（JST）に揃える
+2. 生成物を再生成する：`node scripts/generate-agent-files.mjs`
+3. テスト・空白チェック・鮮度チェックを通す：
+   ```powershell
+   node --test tests/*.test.cjs
+   git diff --check
+   node scripts/check-freshness.mjs --online
+   ```
+4. 週次監視（`.github/workflows/freshness-check.yml`）は毎週月曜 09:00 JST（00:00 UTC）と手動実行（`workflow_dispatch`）で `check-freshness.mjs --online` を実行し、`error` または `warn` がある間はラベル `freshness-monitor` の単一Issue「コンテンツ鮮度チェック（自動監視）」を作成・更新します。0件になると自動でクローズします。
+
+外部サービスの版数や投稿（note / YouTube など）は自動では書き換えないため、Issue や CLI の出力をもとに本人確認のうえで正本を更新してください。
 
 ## 作品情報の正本
 

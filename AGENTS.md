@@ -1,6 +1,6 @@
 # AGENTS.md
 
-うのっち（unveri）公式ポートフォリオを公開する静的GitHub Pages。フレームワーク・ビルド・package管理・Lint・CIは一切ない。公開ブランチは `master` ルート。Nodeはテスト実行専用に使う。
+うのっち（unveri）公式ポートフォリオを公開する静的GitHub Pages。フレームワーク・ビルド・package管理・Lintは一切ない（GitHub Actions は週次の鮮度監視 `.github/workflows/freshness-check.yml` のみ）。公開ブランチは `master` ルート。Nodeはテスト実行と生成・鮮度検査スクリプトに使う。
 
 ## 検証コマンド
 
