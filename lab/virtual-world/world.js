@@ -162,13 +162,17 @@ const exhibits = {
   },
   "works-latest": {
     type: "03 / WORKS ROOM · RECENT BUILDS",
-    title: "2026年7月〜8月の最近作",
-    description: "Minecraft用Importer Mod、Unity版オルディアPhaseT2、AIエージェントへインシデントを委任するUnityゲーム、Blenderの透明っぽい素材の入口。最近の4本を新しい順で紹介します。",
+    title: "2026年12月のアウトプット",
+    description: "toio Advent Calendar 2026の3本と、PoliPop Japan「Creator Showcase Vol.01」に掲載された3Dプリント作品5本。2026年12月に公開した8本を新しい順で紹介します。",
     links: [
-      { label: "MagicaVoxel Importer Mod ↗", href: "https://www.youtube.com/watch?v=VJ69-nhBhOU" },
-      { label: "Unity版オルディアPhaseT2 ↗", href: "https://www.youtube.com/watch?v=oXVi8Rup6is" },
-      { label: "AIエージェント委任Unityゲーム ↗", href: "https://www.youtube.com/watch?v=LZgxWzS0UVY" },
-      { label: "透明っぽい素材の入口 ↗", href: "https://www.youtube.com/watch?v=A-OFtZaHR0o" }
+      { label: "ゆらゆらアクスタ風スタンド ↗", href: "https://note.com/sanpeita/n/n2f77ea4eeb5a" },
+      { label: "変形Benchyロボ ↗", href: "https://note.com/sanpeita/n/n4e7fcc3d93cb" },
+      { label: "ネームプレート ↗", href: "https://note.com/sanpeita/n/nde54cb3660ed" },
+      { label: "toio疑似6点トラッキングの開発話 ↗", href: "https://qiita.com/sanpeita/items/31a3fc4533b7ccb63977" },
+      { label: "ランナー付きミニカーキット ↗", href: "https://note.com/sanpeita/n/n0461b82c77b3" },
+      { label: "ギターピック ↗", href: "https://note.com/sanpeita/n/n6d595fbb32df" },
+      { label: "toio Tactical Field ↗", href: "https://qiita.com/sanpeita/items/e6a25ff050d43dc58687" },
+      { label: "toioが優秀だと思う点（価格編）↗", href: "https://qiita.com/sanpeita/items/5aa26aeee1e6601c4a90" }
     ]
   },
   "games-casual": {
@@ -464,7 +468,7 @@ function buildPhase1() {
   buildCorridor(-33, -39, "03 WORKS ROOM");
   buildRoom({ z1: -39, z2: -55, title: "03 WORKS ROOM", accent: 0x79c7f2 });
   exhibitObjects.push({ id: "works-movies", position: addWallPanel({ x: -7.6, z: -53.6, facing: 0, label: "代表作4本", category: "SELECTED WORKS", summary: "教育・ゲーム・デバイス・思想", imageUrl: "https://i.ytimg.com/vi/YogaOVAiXTU/hqdefault.jpg" }).position });
-  exhibitObjects.push({ id: "works-latest", position: addWallPanel({ x: -4.6, z: -53.6, facing: 0, label: "最近作4本", category: "RECENT BUILDS", summary: "2026年7月〜8月の制作", imageUrl: "https://i.ytimg.com/vi/VJ69-nhBhOU/hqdefault.jpg" }).position });
+  exhibitObjects.push({ id: "works-latest", position: addWallPanel({ x: -4.6, z: -53.6, facing: 0, label: "2026年12月のアウトプット", category: "RECENT BUILDS", summary: "toio Advent 3本＋PoliPop 5本", imageUrl: "../../images/recent-toio-6point-tracking.jpg" }).position });
   exhibitObjects.push({ id: "works-projects", position: addWallPanel({ x: 4.8, z: -53.6, facing: 0, label: "主要プロジェクト", category: "PROJECTS", summary: "公開作品から次の試作へ", imageUrl: "https://i.ytimg.com/vi/oXVi8Rup6is/hqdefault.jpg" }).position });
   exhibitObjects.push({ id: "works-awards", position: addWallPanel({ x: 1.0, z: -53.6, facing: 0, label: "AWARDS & SELECTION", category: "AWARDS", summary: "外で、評価された制作" }).position });
 

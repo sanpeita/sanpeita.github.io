@@ -58,10 +58,14 @@
 
 ## 最近の制作（2026年7月〜8月）
 
-- 2026-08-04 [MagicaVoxel作品をマイクラに召喚！自作Importer Mod](https://www.youtube.com/watch?v=VJ69-nhBhOU)
-- 2026-07-29 [Unity版オルディア開発PhaseT2進捗](https://www.youtube.com/watch?v=oXVi8Rup6is)
-- 2026-07-22 [AIエージェントへインシデントを委任するUnityゲーム](https://www.youtube.com/watch?v=LZgxWzS0UVY)
-- 2026-07-16 [Blenderって無理そう？透明っぽい素材の入口](https://www.youtube.com/watch?v=A-OFtZaHR0o)
+- 2026-12-23 [ゆらゆらアクスタ風スタンドでファングッズを自作しよう](https://note.com/sanpeita/n/n2f77ea4eeb5a)
+- 2026-12-22 [パッと変形Benchyロボ](https://note.com/sanpeita/n/n4e7fcc3d93cb)
+- 2026-12-22 [パパっと演出!! 自分だけのネームプレート](https://note.com/sanpeita/n/nde54cb3660ed)
+- 2026-12-22 [toio疑似6点トラッキングの開発話](https://qiita.com/sanpeita/items/31a3fc4533b7ccb63977)
+- 2026-12-19 [Polipopで作ろうランナー付きミニカーキット](https://note.com/sanpeita/n/n0461b82c77b3)
+- 2026-12-17 [Polipopで生成したファンアイテムのピックを同時に三種類印刷](https://note.com/sanpeita/n/n6d595fbb32df)
+- 2026-12-15 [机の上の2点が、戦場になる — toio Tactical Field という実験](https://qiita.com/sanpeita/items/e6a25ff050d43dc58687)
+- 2026-12-12 [ロボットプログラミングにおいてtoioが優秀だと個人的に思っている点（価格編）](https://qiita.com/sanpeita/items/5aa26aeee1e6601c4a90)
 ## 受賞・外部評価
 
 ### Halloween Yenran Stand
@@ -201,6 +205,8 @@
 - 2026年7月22日にAIエージェントへインシデントを委任するUnityゲームの動画を公開した
 - 2026年7月16日にBlenderの透明っぽい素材の入口を紹介する動画を公開した
 - 自作のHermes Agentプラグイン「calendar-agenda」が公式マーケットプレイスに掲載されている（MITライセンス）
+- 2026年12月にtoio Advent Calendar 2026で3本の記事を公開した（価格編・toio Tactical Field・疑似6点トラッキング）
+- 2026年12月にPoliPop JapanのCreator Showcase Vol.01へ3Dプリント作品5本が掲載された
 - 参考: [代表作を見る](https://unotchi.com/#works)
 - 参考: [unityroomを見る](https://unityroom.com/users/bapfjey9s3kr14itud7h)
 - 参考: [YouTubeを見る](https://www.youtube.com/@TheSANPEITA)
@@ -208,6 +214,14 @@
 - 参考: [Unity版オルディアPhaseT2を見る](https://www.youtube.com/watch?v=oXVi8Rup6is)
 - 参考: [AIエージェント委任Unityゲームを見る](https://www.youtube.com/watch?v=LZgxWzS0UVY)
 - 参考: [透明っぽい素材の入口を見る](https://www.youtube.com/watch?v=A-OFtZaHR0o)
+- 参考: [toio Advent: 価格編を読む](https://qiita.com/sanpeita/items/5aa26aeee1e6601c4a90)
+- 参考: [toio Tactical Fieldの記事を読む](https://qiita.com/sanpeita/items/e6a25ff050d43dc58687)
+- 参考: [toio疑似6点トラッキングの記事を読む](https://qiita.com/sanpeita/items/31a3fc4533b7ccb63977)
+- 参考: [PoliPop: ギターピックの記事を読む](https://note.com/sanpeita/n/n6d595fbb32df)
+- 参考: [PoliPop: ランナー付きミニカーキットの記事を読む](https://note.com/sanpeita/n/n0461b82c77b3)
+- 参考: [PoliPop: 変形Benchyロボの記事を読む](https://note.com/sanpeita/n/n4e7fcc3d93cb)
+- 参考: [PoliPop: ゆらゆらアクスタ風スタンドの記事を読む](https://note.com/sanpeita/n/n2f77ea4eeb5a)
+- 参考: [PoliPop: ネームプレートの記事を読む](https://note.com/sanpeita/n/nde54cb3660ed)
 
 ### Unityでは何をしている？
 
